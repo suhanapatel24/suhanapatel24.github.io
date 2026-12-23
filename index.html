@@ -85,6 +85,7 @@ h3{font-size:1.5rem;font-weight:800;line-height:1.2;margin-bottom:.6rem;text-wra
 .bars div{display:grid;grid-template-columns:9.5rem minmax(0,1fr) 3.5rem;gap:.75rem;align-items:center;font-size:.92rem;padding:.2rem 0}
 .bars em{display:block;height:18px;width:var(--w);background:var(--field)}
 .bars b{text-align:right;font-variant-numeric:tabular-nums}
+.finding{max-width:52ch}
 .short{color:var(--ink-soft);max-width:54ch;font-size:.98rem}
 .short b{color:var(--miss)}
 
@@ -127,7 +128,7 @@ footer .fine{font-size:.85rem;margin:3rem 0 0}
 
 <header class="field">
   <div class="wrap">
-    <nav aria-label="Page"><a href="#work">Projects</a><a href="#testing">LLM testing</a><a href="#more">More work</a><a href="#background">Background</a><a href="#contact">Contact</a></nav>
+    <nav aria-label="Page"><a href="#research">Research</a><a href="#work">Projects</a><a href="#testing">LLM testing</a><a href="#more">More work</a><a href="#background">Background</a><a href="#contact">Contact</a></nav>
     <div class="hero">
       <div>
         <h1><span>Suhana</span> <span>Patel</span></h1>
@@ -159,6 +160,14 @@ footer .fine{font-size:.85rem;margin:3rem 0 0}
 </header>
 
 <main class="wrap">
+  <section id="research">
+    <h2 class="title">Current research</h2>
+    <article class="project">
+      <div class="about"><h3>AI on CubeSat constellations</h3><p class="stack">Research Assistant, Space Computing and Edge AI, San Diego State University</p></div>
+      <div><p class="finding">Small satellites that combine optical and radar imagery with cross-modal learning, and share compact embeddings instead of raw images to save bandwidth.</p></div>
+    </article>
+  </section>
+
   <section id="work">
     <h2 class="title">AI agents and applications</h2>
     <p class="sub">Each one states what was measured and where it fails. Test data is invented, and I built these four with help from Claude Code.</p>
@@ -224,9 +233,8 @@ footer .fine{font-size:.85rem;margin:3rem 0 0}
     <h2 class="title">Background</h2>
     <div class="cv">
       <div>
-        <h3>Research and publications</h3>
+        <h3>Publications</h3>
         <ul>
-          <li>Research Assistant, Space Computing and Edge AI, San Diego State University<small>CubeSat constellations that combine optical and radar imagery and share compact embeddings instead of raw images.</small></li>
           <li>Machine Learning in Healthcare: Benefits, Barriers and Enhancements<small>GAP iNTERDISCIPLINARITIES</small></li>
           <li>Deep Learning in Image Processing: Challenges, Advantages, and Advancements<small>International Journal of Multidisciplinary Educational Research</small></li>
         </ul>
