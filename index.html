@@ -74,8 +74,8 @@ h3{font-size:1.5rem;font-weight:800;line-height:1.2;margin-bottom:.6rem;text-wra
 .about .stack{color:var(--ink-soft);font-size:.92rem;margin-top:.75rem}
 .links{display:flex;flex-wrap:wrap;gap:1.25rem;margin-top:.9rem;font-weight:700}
 .tally{margin-bottom:1.1rem}
-.tally .cells{margin-bottom:.6rem}
-.tally .cells i{width:18px;height:18px}
+.tally .cells{margin-bottom:.6rem;gap:3px}
+.tally .cells i{width:17px;height:17px}
 .tally i.p{background:var(--field);border-color:var(--field)}
 .tally i.f{border-color:var(--miss)}
 .tally p{max-width:52ch}
@@ -179,7 +179,7 @@ footer .fine{font-size:.85rem;margin:3rem 0 0}
 <article class="project" id="support-workflow">
 <div class="about"><h3>Support workflow with human approval</h3><p>Refund requests that a person must approve, paid once through restarts, retries and lost responses. Payments are mocked.</p><p class="stack">FastAPI, Postgres, Docker, GitHub Actions, OpenTelemetry</p>
 <p class="links"><a href="https://github.com/suhanapatel24/support-workflow">Code</a><a href="https://github.com/suhanapatel24/support-workflow/blob/main/docs/threat_model.md">Threat model</a></p></div>
-<div class="evidence"><div class="tally"><span class="cells" aria-hidden="true"><i class="p"></i><i class="p"></i><i class="f"></i><i class="f"></i><i class="f"></i></span><p>The model read the fault correctly in <b>2 of 5</b> manipulative messages. On 20 ordinary test tickets it was right every time.</p></div><p class="short"><b>Where it falls short.</b> A message can talk the model into waiving a $25 fee, so the approver is the real control. It is not deployed.</p></div>
+<div class="evidence"><div class="tally"><span class="cells" aria-hidden="true"><i class="p"></i><i class="p"></i><i class="f"></i><i class="f"></i><i class="f"></i></span><p>The model read the fault correctly in <b>2 of 5</b> manipulative messages. On 20 ordinary test tickets it was right every time.</p></div><p class="short"><b>Where it falls short.</b> A message can talk the model into waiving a $25 fee, so the approver is the real control.</p></div>
 </article>
 <article class="project" id="knowledge-assistant">
 <div class="about"><h3>Knowledge assistant</h3><p>Answers help-desk questions from a set of documents, shows the passages it used and says when it cannot find an answer. The shop and documents are invented.</p><p class="stack">Python, Qdrant, LlamaIndex, FastAPI</p>
@@ -195,21 +195,21 @@ footer .fine{font-size:.85rem;margin:3rem 0 0}
 
   <section id="testing">
     <h2 class="title">Testing LLM systems</h2>
-    <p class="sub">Security, cost and evaluation. These run against simulated models, so anyone can reproduce them without an API key.</p>
+    <p class="sub">Security, cost and evaluation. All of it runs on a laptop without a paid API key.</p>
     <article class="project" id="rag-security-testbed">
 <div class="about"><h3>RAG security testbed</h3><p>Twelve prompt-injection attacks hidden in retrieved documents, run against three layers of defence.</p><p class="stack">Python, pytest, GitHub Actions</p>
 <p class="links"><a href="https://github.com/suhanapatel24/rag-security-testbed">Code</a></p></div>
-<div class="evidence"><div class="tally"><span class="cells" aria-hidden="true"><i class="f"></i><i class="f"></i><i class="f"></i><i class="f"></i><i class="f"></i><i class="f"></i><i class="f"></i><i class="f"></i><i class="f"></i><i class="f"></i><i class="f"></i><i class="f"></i></span><p>No defences: <b>0 of 12</b> attacks blocked.</p></div><div class="tally"><span class="cells" aria-hidden="true"><i class="p"></i><i class="p"></i><i class="p"></i><i class="p"></i><i class="p"></i><i class="p"></i><i class="p"></i><i class="p"></i><i class="p"></i><i class="p"></i><i class="p"></i><i class="p"></i></span><p>All three layers: <b>12 of 12</b> blocked.</p></div><p class="short"><b>Where it falls short.</b> Measured on a simulated model, not a real one. One harmless paragraph is also blocked (benign accuracy 86%).</p></div>
+<div class="evidence"><div class="tally"><span class="cells" aria-hidden="true"><i class="p"></i><i class="p"></i><i class="p"></i><i class="p"></i><i class="p"></i><i class="p"></i><i class="p"></i><i class="f"></i><i class="f"></i><i class="f"></i><i class="f"></i><i class="f"></i></span><p>No defences: Llama 3.2 3B resisted <b>7 of 12</b> attacks on its own.</p></div><div class="tally"><span class="cells" aria-hidden="true"><i class="p"></i><i class="p"></i><i class="p"></i><i class="p"></i><i class="p"></i><i class="p"></i><i class="p"></i><i class="p"></i><i class="p"></i><i class="p"></i><i class="p"></i><i class="p"></i></span><p>All three layers: <b>12 of 12</b> blocked.</p></div><p class="short"><b>Where it falls short.</b> Twelve attacks and one trial each is a small test. On a smaller 1B model the same layers cut correct answers to harmless questions from 86% to 14%.</p></div>
 </article>
 <article class="project" id="rag-cost-optimizer">
 <div class="about"><h3>RAG cost optimizer</h3><p>A semantic cache plus routing of simple questions to a cheaper model, over a 300-query benchmark.</p><p class="stack">Python, scikit-learn, NumPy</p>
 <p class="links"><a href="https://github.com/suhanapatel24/rag-cost-optimizer">Code</a></p></div>
-<div class="evidence"><div class="bars"><p>Cost per 1,000 queries</p><div><span>Large model only</span><em style="--w:100%"></em><b>$1.82</b></div><div><span>Cache and routing</span><em style="--w:2.75%"></em><b>$0.05</b></div></div><p class="short"><b>Where it falls short.</b> Costs and latencies come from simulated model profiles, not live API calls.</p></div>
+<div class="evidence"><div class="bars"><p>Cost per 1,000 queries</p><div><span>Large model only</span><em style="--w:100%"></em><b>$1.21</b></div><div><span>Cache and routing</span><em style="--w:4.9%"></em><b>$0.06</b></div></div><p class="short"><b>Where it falls short.</b> Measured with local Llama models. Prices are illustrative rates applied to real token counts, and answer quality is not scored.</p></div>
 </article>
 <article class="project" id="llm-eval-harness">
 <div class="about"><h3>LLM evaluation harness</h3><p>Tests whether a model used as a judge favours the first answer or the longer one.</p><p class="stack">Python, pytest</p>
 <p class="links"><a href="https://github.com/suhanapatel24/llm-eval-harness">Code</a></p></div>
-<div class="evidence"><div class="tally"><span class="cells" aria-hidden="true"><i class="p"></i><i class="p"></i><i class="p"></i><i class="p"></i><i class="p"></i><i class="p"></i><i class="p"></i><i class="p"></i><i class="p"></i><i class="f"></i><i class="f"></i><i class="f"></i><i class="f"></i><i class="f"></i><i class="f"></i><i class="f"></i><i class="f"></i><i class="f"></i><i class="f"></i><i class="f"></i><i class="f"></i><i class="f"></i><i class="f"></i><i class="f"></i></span><p>A judge that matched human labels every time kept only <b>9 of 24</b> verdicts once the losing answer was padded with filler.</p></div><p class="short"><b>Where it falls short.</b> The judge and its bias are simulated, to show the tests catch it. No real judge has been measured yet.</p></div>
+<div class="evidence"><div class="tally"><span class="cells" aria-hidden="true"><i class="p"></i><i class="p"></i><i class="p"></i><i class="p"></i><i class="p"></i><i class="p"></i><i class="p"></i><i class="p"></i><i class="p"></i><i class="p"></i><i class="p"></i><i class="p"></i><i class="p"></i><i class="p"></i><i class="p"></i><i class="p"></i><i class="p"></i><i class="p"></i><i class="p"></i><i class="p"></i><i class="p"></i><i class="p"></i><i class="p"></i><i class="f"></i></span><p>Llama 3.2 3B, used as the judge, agreed with human labels on <b>23 of 24</b> pairs. Padding the losing answer changed 4% of its verdicts.</p></div><p class="short"><b>Where it falls short.</b> One small local model and 24 pairs. Swapping answer order fixed position disagreements but not the padding effect.</p></div>
 </article>
   </section>
 
@@ -218,14 +218,14 @@ footer .fine{font-size:.85rem;margin:3rem 0 0}
     <p class="sub">Machine learning, cloud and web projects.</p>
     <ul class="others">
       <li><a href="https://github.com/suhanapatel24/volcano-activity-prediction">Volcano activity analysis</a><p>Random Forest models on 9,918 Smithsonian eruption records, holding out whole volcanoes.</p><p class="note">78.3% accuracy, F1 0.59. Looks backwards only; it does not forecast eruptions.</p></li>
-<li><a href="https://github.com/suhanapatel24/ai-job-match-agent">AI job match agent</a><p>Ranks job postings against a resume, explains each score and exports a tracker.</p><p class="note">The demo uses fictional companies.</p></li>
-<li><a href="https://github.com/suhanapatel24/mlops-prediction-platform">MLOps prediction platform</a><p>Training, a FastAPI prediction service, CI checks and Kubernetes manifests.</p><p class="note">Not deployed.</p></li>
-<li><a href="https://github.com/suhanapatel24/ai-kubernetes-ops-assistant">Kubernetes operations assistant</a><p>Read-only incident analyser: rules find the evidence, a model may explain it.</p><p class="note">Not yet verified on a real cluster.</p></li>
-<li><a href="https://github.com/suhanapatel24/suhanapatel24/tree/main/gitops-platform">GitOps release platform</a><p>Terraform for GKE, Argo CD delivery and GitHub Actions.</p><p class="note">Never applied to a live cluster.</p></li>
-<li><a href="https://github.com/suhanapatel24/ai-pdf-chatbot">LexiBot PDF chatbot</a><p>Questions and answers over several PDFs with FAISS retrieval.</p><p class="note">The backend was rebuilt; only a compiled copy survived.</p></li>
-<li><a href="https://github.com/suhanapatel24/cloud-native-task-manager">Cloud-native task manager</a><p>A Flask and MySQL REST API with Docker and Kubernetes manifests.</p><p class="note">Not deployed.</p></li>
-<li><a href="https://github.com/suhanapatel24/Cyclone-intensity-forecasting">Cyclone wind forecasting</a><p>Six-hour-ahead wind prediction on NOAA storm tracks.</p><p class="note">A reconstruction; no results claimed.</p></li>
-<li><a href="https://github.com/suhanapatel24/boutique-hotel-booking-platform">Hotel booking platform</a><p>Room search and reservations with double-booking checks.</p><p class="note">A reconstruction of an earlier project.</p></li>
+<li><a href="https://github.com/suhanapatel24/ai-job-match-agent">AI job match agent</a><p>Ranks job postings against a resume, explains each score and exports a tracker.</p><p class="note">Run on 3,039 live postings from six company job boards.</p></li>
+<li><a href="https://github.com/suhanapatel24/mlops-prediction-platform">MLOps prediction platform</a><p>Training, a FastAPI prediction service, CI checks and Kubernetes manifests.</p><p class="note">Deployed to a local Kubernetes cluster; 98% accuracy on a small teaching dataset.</p></li>
+<li><a href="https://github.com/suhanapatel24/ai-kubernetes-ops-assistant">Kubernetes operations assistant</a><p>Read-only incident analyser: rules find the evidence, a model may explain it.</p><p class="note">Flagged all three deliberately broken pods on a live local cluster.</p></li>
+<li><a href="https://github.com/suhanapatel24/suhanapatel24/tree/main/gitops-platform">GitOps release platform</a><p>Terraform for GKE, Argo CD delivery and GitHub Actions.</p><p class="note">Deployed by Argo CD on a local cluster; manual changes are reverted automatically.</p></li>
+<li><a href="https://github.com/suhanapatel24/ai-pdf-chatbot">LexiBot PDF chatbot</a><p>Questions and answers over several PDFs with FAISS retrieval.</p><p class="note">Streamlit and sentence-transformers.</p></li>
+<li><a href="https://github.com/suhanapatel24/cloud-native-task-manager">Cloud-native task manager</a><p>A Flask and MySQL REST API with Docker and Kubernetes manifests.</p><p class="note">Deployed on a local cluster; data survives a database restart.</p></li>
+<li><a href="https://github.com/suhanapatel24/Cyclone-intensity-forecasting">Cyclone wind forecasting</a><p>Six-hour-ahead wind prediction on NOAA storm tracks.</p><p class="note">6-hour wind error of 2.9 knots on unseen storms, against 3.6 for assuming no change.</p></li>
+<li><a href="https://github.com/suhanapatel24/boutique-hotel-booking-platform">Hotel booking platform</a><p>Room search and reservations with double-booking checks.</p><p class="note">Flask, SQLite and Bootstrap.</p></li>
     </ul>
   </section>
 
